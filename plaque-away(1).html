@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaque Away Dental Powder - Advanced Canine Dental Care, LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #12213a;
+    --navy-mid: #1e3a5f;
+    --cream: #fdf8f0;
+    --cream-dark: #f5ede0;
+    --gold: #c9871a;
+    --gold-light: #f0c040;
+    --mint: #2a9d8f;
+    --white: #ffffff;
+    --text-dark: #12213a;
+    --text-mid: #4a5568;
+    --text-light: #718096;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+  nav { position: sticky; top: 0; z-index: 100; background: var(--navy); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--white); letter-spacing: .03em; cursor: pointer; }
+  .nav-logo span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.75); text-decoration: none; font-size: .9rem; transition: color .2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--white); padding: .5rem 1.25rem; border-radius: 50px; font-size: .88rem; font-weight: 500; text-decoration: none; transition: background .2s, transform .15s; min-height: 44px; display: flex; align-items: center; cursor: pointer; border: none; }
+  .nav-cta:hover { background: #b87a14; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  section { padding: 5rem 5%; }
+  .section-label { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); font-weight: 500; margin-bottom: .75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; }
+  .section-title em { font-style: italic; color: var(--mint); }
+  .section-body { font-size: 1rem; color: var(--text-mid); font-weight: 300; max-width: 520px; line-height: 1.8; }
+  .btn-primary { background: var(--gold); color: var(--white); padding: .85rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: all .2s; min-height: 48px; display: inline-flex; align-items: center; border: none; cursor: pointer; }
+  .btn-primary:hover { background: #b87a14; transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid rgba(255,255,255,.35); color: rgba(255,255,255,.85); padding: .85rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: all .2s; min-height: 48px; display: inline-flex; align-items: center; background: none; cursor: pointer; }
+  .btn-outline:hover { border-color: rgba(255,255,255,.7); color: var(--white); }
+  .btn-outline-dark { border: 1.5px solid var(--navy); color: var(--navy); padding: .85rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 400; text-decoration: none; transition: all .2s; min-height: 48px; display: inline-flex; align-items: center; background: none; cursor: pointer; }
+  .btn-outline-dark:hover { background: var(--navy); color: var(--white); }
+  .hero { background: var(--navy); min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 4rem 5%; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -10%; top: -10%; width: 70%; height: 120%; background: radial-gradient(ellipse at 60% 40%, rgba(42,157,143,.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(201,135,26,.18); border: 1px solid rgba(201,135,26,.4); color: var(--gold-light); padding: .35rem .9rem; border-radius: 50px; font-size: .8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 600; line-height: 1.05; color: var(--white); margin-bottom: 1rem; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { color: rgba(255,255,255,.7); font-size: 1.05rem; font-weight: 300; max-width: 440px; margin-bottom: 2rem; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.12); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: .78rem; color: rgba(255,255,255,.55); margin-top: .25rem; }
+  .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
+  .product-showcase { position: relative; width: 340px; height: 420px; }
+  .product-circle { width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(42,157,143,.22), rgba(18,33,58,.8)); border: 1px solid rgba(42,157,143,.25); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -48%); display: flex; align-items: center; justify-content: center; }
+  .product-bottle { width: 160px; height: 210px; background: linear-gradient(160deg, #f0ede8 0%, #ddd8cf 50%, #c5c0b8 100%); border-radius: 20px 20px 14px 14px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.4); overflow: hidden; }
+  .bottle-cap { width: 90px; height: 32px; background: linear-gradient(180deg, #e8e4df 0%, #ccc8c2 100%); border-radius: 8px 8px 0 0; margin: 0 auto; position: relative; top: -12px; }
+  .bottle-label { margin: 0 10px; background: var(--navy); border-radius: 8px; padding: 8px 10px; text-align: center; }
+  .bottle-label-brand { font-size: .55rem; color: var(--gold-light); letter-spacing: .12em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; font-weight: 500; }
+  .bottle-label-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--white); line-height: 1.1; margin-top: 3px; }
+  .bottle-label-sub { font-size: .6rem; color: rgba(255,255,255,.55); margin-top: 2px; }
+  .bottle-badges { display: flex; justify-content: center; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .bottle-badge { font-size: .48rem; background: rgba(201,135,26,.3); color: var(--gold-light); padding: 2px 5px; border-radius: 50px; white-space: nowrap; }
+  .floating-tag { position: absolute; background: var(--white); border-radius: 12px; padding: .55rem .85rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 500; color: var(--text-dark); animation: float 3s ease-in-out infinite; white-space: nowrap; }
+  .floating-tag.t1 { top: 20px; right: -30px; animation-delay: 0s; }
+  .floating-tag.t2 { bottom: 60px; left: -40px; animation-delay: 1.5s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .trust-strip { background: var(--gold); padding: .75rem 5%; display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 500; color: var(--navy); }
+  .why-section { background: var(--cream-dark); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .problem-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .problem-card { background: var(--white); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; display: flex; align-items: flex-start; gap: .75rem; }
+  .problem-card-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .1rem; }
+  .problem-card-title { font-size: .95rem; font-weight: 500; color: var(--navy); margin-bottom: .2rem; }
+  .problem-card-text { font-size: .85rem; color: var(--text-mid); font-weight: 300; }
+  .why-visual-col { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-block { background: var(--navy); color: var(--white); border-radius: 20px; padding: 2rem; text-align: center; }
+  .stat-block .big-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 600; color: var(--gold-light); line-height: 1; }
+  .stat-block .big-label { font-size: .9rem; color: rgba(255,255,255,.65); margin-top: .4rem; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .mini-stat { background: var(--white); border-radius: 16px; padding: 1.25rem; text-align: center; border: 1px solid rgba(0,0,0,.07); }
+  .mini-stat .num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--mint); }
+  .mini-stat .lbl { font-size: .78rem; color: var(--text-mid); margin-top: .2rem; }
+  .how-section { background: var(--cream); text-align: center; }
+  .how-section .section-title, .how-section .section-body { text-align: center; margin: 0 auto; }
+  .how-section .section-body { margin-bottom: 3rem; }
+  .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 900px; margin: 0 auto; position: relative; }
+  .steps-grid::before { content: ''; position: absolute; top: 36px; left: calc(16.66% + 24px); right: calc(16.66% + 24px); height: 2px; background: repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px); }
+  .step-card { background: var(--white); border-radius: 20px; padding: 2rem 1.5rem; text-align: center; border: 1px solid rgba(0,0,0,.07); transition: transform .2s,box-shadow .2s; }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(18,33,58,.08); }
+  .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+  .step-title { font-size: 1rem; font-weight: 500; color: var(--navy); margin-bottom: .5rem; }
+  .step-text { font-size: .88rem; color: var(--text-mid); font-weight: 300; line-height: 1.6; }
+  .ingredients-section { background: var(--navy); color: var(--white); }
+  .ingredients-section .section-title { color: var(--white); }
+  .ingredients-section .section-label { color: rgba(240,192,64,.8); }
+  .ingredients-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; max-width: 1100px; margin: 0 auto; }
+  .ingredients-section .section-body { color: rgba(255,255,255,.65); max-width: 100%; }
+  .ingredients-list { margin-top: 2rem; display: flex; flex-direction: column; gap: .75rem; }
+  .ingr-item { display: flex; align-items: center; gap: .85rem; padding: .75rem 1rem; background: rgba(255,255,255,.06); border-radius: 12px; border: 1px solid rgba(255,255,255,.09); }
+  .ingr-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold-light); flex-shrink: 0; }
+  .ingr-name { font-size: .95rem; font-weight: 500; }
+  .ingr-desc { font-size: .82rem; color: rgba(255,255,255,.5); margin-top: .1rem; }
+  .clean-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--white); margin-bottom: 1.5rem; }
+  .clean-title em { font-style: italic; color: var(--gold-light); }
+  .clean-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .clean-badge { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: .85rem; }
+  .clean-badge-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(42,157,143,.2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .clean-badge-text { font-size: .9rem; font-weight: 500; color: rgba(255,255,255,.85); }
+  .clean-badge-sub { font-size: .78rem; color: rgba(255,255,255,.4); margin-top: .15rem; }
+  .dosage-section { background: var(--cream-dark); }
+  .dosage-inner { max-width: 900px; margin: 0 auto; }
+  .dosage-section .section-title { text-align: center; margin: 0 auto 3rem; }
+  .dosage-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .dosage-card { background: var(--white); border-radius: 20px; padding: 1.75rem 1.5rem; text-align: center; border: 2px solid transparent; transition: border-color .2s,transform .2s; }
+  .dosage-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .dosage-card.featured { border-color: var(--mint); }
+  .dosage-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .dosage-size { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-light); margin-bottom: .5rem; }
+  .dosage-weight { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--navy); margin-bottom: .75rem; line-height: 1.2; }
+  .dosage-amount { background: var(--navy); color: var(--white); padding: .5rem 1rem; border-radius: 50px; font-size: .95rem; font-weight: 500; display: inline-block; margin-bottom: .6rem; }
+  .dosage-supply { font-size: .8rem; color: var(--text-light); }
+  .dosage-note { text-align: center; margin-top: 2rem; font-size: .88rem; color: var(--text-mid); font-style: italic; }
+  .benefits-section { background: var(--cream); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0; }
+  .benefit-card { background: var(--white); border-radius: 20px; padding: 1.75rem 1.5rem; border: 1px solid rgba(0,0,0,.06); transition: box-shadow .2s; }
+  .benefit-card:hover { box-shadow: 0 12px 32px rgba(18,33,58,.1); }
+  .benefit-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
+  .benefit-title { font-size: .95rem; font-weight: 500; color: var(--navy); margin-bottom: .4rem; }
+  .benefit-text { font-size: .85rem; color: var(--text-mid); font-weight: 300; line-height: 1.65; }
+  .cta-section { background: var(--navy); text-align: center; padding: 6rem 5%; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle,rgba(42,157,143,.12) 0%,transparent 70%); pointer-events: none; }
+  .cta-section .section-label { color: rgba(240,192,64,.8); }
+  .cta-section .section-title { color: var(--white); text-align: center; margin: 0 auto 1rem; }
+  .cta-section .section-body { color: rgba(255,255,255,.6); text-align: center; margin: 0 auto 2.5rem; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .page-header { background: var(--navy); padding: 5rem 5% 4rem; text-align: center; position: relative; overflow: hidden; }
+  .page-header::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle,rgba(42,157,143,.1) 0%,transparent 70%); pointer-events: none; }
+  .page-header .section-label { color: rgba(240,192,64,.8); }
+  .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem,5vw,3.8rem); font-weight: 600; color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
+  .page-header h1 em { font-style: italic; color: var(--gold-light); }
+  .page-header p { color: rgba(255,255,255,.65); max-width: 560px; margin: 0 auto; font-weight: 300; font-size: 1.05rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .about-visual { background: var(--navy); border-radius: 24px; padding: 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .about-value { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 1.25rem; }
+  .about-value:last-child { border-bottom: none; padding-bottom: 0; }
+  .about-value-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(42,157,143,.2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .about-value-title { font-size: .9rem; font-weight: 500; color: var(--white); margin-bottom: .25rem; }
+  .about-value-text { font-size: .82rem; color: rgba(255,255,255,.5); font-weight: 300; line-height: 1.6; }
+  .about-text .section-body { max-width: 100%; margin-bottom: 1.25rem; }
+  .team-section { background: var(--cream-dark); }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; margin-top: 3rem; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .team-card { background: var(--white); border-radius: 20px; padding: 2rem 1.5rem; text-align: center; border: 1px solid rgba(0,0,0,.06); }
+  .team-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--gold-light); margin: 0 auto 1rem; }
+  .team-name { font-size: 1rem; font-weight: 500; color: var(--navy); }
+  .team-role { font-size: .82rem; color: var(--text-light); margin-top: .2rem; }
+  .team-bio { font-size: .83rem; color: var(--text-mid); font-weight: 300; margin-top: .75rem; line-height: 1.6; }
+  .mission-section { background: var(--navy); text-align: center; padding: 5rem 5%; }
+  .mission-section .section-label { color: rgba(240,192,64,.8); }
+  .mission-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem,3vw,2rem); font-style: italic; color: rgba(255,255,255,.75); max-width: 700px; margin: 0 auto; line-height: 1.5; }
+  .faq-wrap { max-width: 800px; margin: 0 auto; }
+  .faq-group { margin-bottom: 3rem; }
+  .faq-group-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--navy); margin-bottom: 1.25rem; padding-bottom: .75rem; border-bottom: 2px solid var(--gold); }
+  .faq-item { background: var(--white); border-radius: 14px; margin-bottom: .75rem; border: 1px solid rgba(0,0,0,.06); overflow: hidden; }
+  .faq-q { padding: 1.1rem 1.4rem; font-size: .95rem; font-weight: 500; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+  .faq-q:hover { background: var(--cream); }
+  .faq-chevron { font-size: 1.1rem; flex-shrink: 0; transition: transform .3s; color: var(--gold); }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-a { padding: 0 1.4rem; max-height: 0; overflow: hidden; transition: max-height .35s ease,padding .35s; font-size: .9rem; color: var(--text-mid); font-weight: 300; line-height: 1.75; }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 1.4rem 1.1rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-card { background: var(--white); border-radius: 16px; padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; border: 1px solid rgba(0,0,0,.06); }
+  .contact-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-card-title { font-size: .9rem; font-weight: 500; color: var(--navy); margin-bottom: .25rem; }
+  .contact-card-detail { font-size: .85rem; color: var(--text-mid); font-weight: 300; }
+  .contact-form-wrap { background: var(--white); border-radius: 24px; padding: 2.5rem; border: 1px solid rgba(0,0,0,.07); }
+  .contact-form-wrap h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--navy); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: .83rem; font-weight: 500; color: var(--navy); margin-bottom: .4rem; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: .75rem 1rem; border: 1.5px solid rgba(18,33,58,.15); border-radius: 10px; font-family: 'DM Sans',sans-serif; font-size: .9rem; color: var(--text-dark); background: var(--cream); transition: border-color .2s; outline: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--mint); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit { width: 100%; background: var(--navy); color: var(--white); padding: 1rem; border-radius: 50px; border: none; font-family: 'DM Sans',sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background .2s,transform .15s; min-height: 48px; }
+  .form-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
+  .form-success { display: none; text-align: center; padding: 2rem; }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
+  .product-card { background: var(--white); border-radius: 24px; border: 1px solid rgba(0,0,0,.07); overflow: hidden; transition: transform .2s,box-shadow .2s; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(18,33,58,.1); }
+  .product-card.featured-product { border: 2px solid var(--gold); }
+  .product-img { background: var(--navy); height: 220px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .product-badge-tag { position: absolute; top: 16px; right: 16px; background: var(--gold); color: var(--white); font-size: .75rem; font-weight: 500; padding: .3rem .75rem; border-radius: 50px; }
+  .product-bottle-sm { width: 90px; height: 120px; background: linear-gradient(160deg,#f0ede8 0%,#ddd8cf 50%,#c5c0b8 100%); border-radius: 14px 14px 10px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.4); overflow: hidden; }
+  .product-bottle-sm-label { margin: 0 6px; background: var(--navy); border-radius: 5px; padding: 5px 6px; text-align: center; margin-top: 24px; }
+  .product-bottle-sm-name { font-family: 'Cormorant Garamond',serif; font-size: .75rem; font-weight: 600; color: var(--white); }
+  .product-bottle-sm-sub { font-size: .42rem; color: rgba(255,255,255,.5); }
+  .product-info { padding: 1.75rem; }
+  .product-info-name { font-family: 'Cormorant Garamond',serif; font-size: 1.4rem; font-weight: 600; color: var(--navy); margin-bottom: .25rem; }
+  .product-info-size { font-size: .82rem; color: var(--text-light); margin-bottom: .75rem; }
+  .product-info-desc { font-size: .88rem; color: var(--text-mid); font-weight: 300; line-height: 1.65; margin-bottom: 1rem; }
+  .product-features { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.25rem; }
+  .product-feature-tag { font-size: .75rem; background: var(--cream-dark); color: var(--text-mid); padding: .25rem .7rem; border-radius: 50px; }
+  .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Cormorant Garamond',serif; font-size: 1.8rem; font-weight: 600; color: var(--navy); }
+  .product-price-note { font-size: .78rem; color: var(--text-light); }
+  .add-to-cart { background: var(--navy); color: var(--white); padding: .65rem 1.4rem; border-radius: 50px; font-size: .88rem; font-weight: 500; border: none; cursor: pointer; transition: background .2s; min-height: 44px; }
+  .add-to-cart:hover { background: var(--navy-mid); }
+  .promise-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0; }
+  .promise-card { background: var(--white); border-radius: 16px; padding: 1.5rem; text-align: center; border: 1px solid rgba(0,0,0,.06); }
+  .promise-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .promise-title { font-size: .9rem; font-weight: 500; color: var(--navy); margin-bottom: .3rem; }
+  .promise-text { font-size: .82rem; color: var(--text-mid); font-weight: 300; }
+  footer { background: #0c1828; color: rgba(255,255,255,.45); padding: 3rem 5% 1.5rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+  .footer-brand-name { font-family: 'Cormorant Garamond',serif; font-size: 1.5rem; font-weight: 600; color: var(--white); margin-bottom: .75rem; }
+  .footer-brand-name span { color: var(--gold-light); }
+  .footer-tagline { font-size: .85rem; line-height: 1.7; max-width: 260px; }
+  .footer-col-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.6); margin-bottom: 1rem; font-weight: 500; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-links a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .85rem; transition: color .2s; cursor: pointer; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: .8rem; }
+  .footer-legal { font-size: .78rem; font-style: italic; max-width: 500px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .hero-text > * { opacity: 0; animation: fadeUp .7s ease forwards; }
+  .hero-text > *:nth-child(1){animation-delay:.1s}
+  .hero-text > *:nth-child(2){animation-delay:.25s}
+  .hero-text > *:nth-child(3){animation-delay:.4s}
+  .hero-text > *:nth-child(4){animation-delay:.55s}
+  .hero-text > *:nth-child(5){animation-delay:.7s}
+  .hero-visual { opacity: 0; animation: fadeUp .9s ease .5s forwards; }
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;text-align:center;padding:3rem 5%}
+    .hero-visual{margin-top:2rem}
+    .hero-actions,.hero-stats{justify-content:center}
+    .hero::before{display:none}
+    .floating-tag.t1{right:10px}
+    .floating-tag.t2{left:10px}
+    .why-grid,.ingredients-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+    .steps-grid,.dosage-cards{grid-template-columns:1fr}
+    .steps-grid::before{display:none}
+    .clean-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:600px){
+    nav{padding:0 4%}
+    section{padding:3rem 4%}
+    .product-showcase{width:260px;height:340px}
+    .product-circle{width:240px;height:240px}
+    .product-bottle{width:130px;height:175px}
+    .trust-strip{gap:1rem}
+    .form-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" onclick="showPage('home')">Plaque<span>Away</span></div>
+  <ul class="nav-links" role="list">
+    <li><a onclick="showPage('home')" data-page="home">Home</a></li>
+    <li><a onclick="showPage('about')" data-page="about">About</a></li>
+    <li><a onclick="showPage('shop')" data-page="shop">Shop</a></li>
+    <li><a onclick="showPage('faq')" data-page="faq">FAQ</a></li>
+    <li><a onclick="showPage('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Shop Now</a>
+  <div class="hamburger" role="button" aria-label="Open menu" tabindex="0" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section class="hero" aria-label="Hero">
+    <div class="hero-text">
+      <div class="hero-badge">100% Natural - Single Ingredient</div>
+      <h1>Fresher Breath.<br>Healthier <em>Teeth.</em><br>Happy Dog.</h1>
+      <p class="hero-sub">Plaque Away Dental Powder is a daily dental supplement made from sustainably harvested North Atlantic seaweed. Simply sprinkle it on your pet's food and let nature do the rest.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Shop Plaque Away</a>
+        <button class="btn-outline" onclick="document.getElementById('how-anchor').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">100%</div><div class="stat-label">Natural Ingredients</div></div>
+        <div><div class="stat-num">1</div><div class="stat-label">Active Ingredient</div></div>
+        <div><div class="stat-num">Daily</div><div class="stat-label">Sprinkle on Food</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="product-showcase">
+        <div class="product-circle">
+          <div class="product-bottle">
+            <div class="bottle-cap"></div>
+            <div class="bottle-label">
+              <div class="bottle-label-brand">Plaque Away</div>
+              <div class="bottle-label-name">Dental<br>Powder</div>
+              <div class="bottle-label-sub">Dental Powder</div>
+              <div class="bottle-badges">
+                <span class="bottle-badge">Plaque</span>
+                <span class="bottle-badge">Tartar</span>
+                <span class="bottle-badge">Breath</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-tag t1">&#127807; Seaweed-Based</div>
+        <div class="floating-tag t2">&#10003; No Additives</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item">&#127807; No Artificial Preservatives</div>
+    <div class="trust-item">&#10005; No Gluten or Sugar</div>
+    <div class="trust-item">&#129463; Supports Dental Hygiene</div>
+    <div class="trust-item">&#128168; Supports Fresh Breath</div>
+    <div class="trust-item">&#128062; For Dogs</div>
+  </div>
+
+  <section class="why-section">
+    <div class="why-grid">
+      <div>
+        <p class="section-label">The Problem</p>
+        <h2 class="section-title">Dental Health Is a <em>Commonly Neglected</em> Part of Dog Care</h2>
+        <p class="section-body">Plaque forms in your pet's mouth every single day, just like in humans. Left unchecked, it hardens into tartar that no toothbrush can remove. The consequences go far beyond bad breath.</p>
+        <div class="problem-cards">
+          <div class="problem-card"><div class="problem-card-icon">&#129463;</div><div><div class="problem-card-title">Tartar Build-up</div><div class="problem-card-text">Once plaque hardens into tartar, it can only be removed by a vet under anaesthetic. This is a costly and stressful experience for your pet.</div></div></div>
+          <div class="problem-card"><div class="problem-card-icon">&#129504;</div><div><div class="problem-card-title">Systemic Health Risks</div><div class="problem-card-text">Untreated tartar can lead to infections that travel through the body, potentially affecting the heart, lungs, liver, and kidneys.</div></div></div>
+          <div class="problem-card"><div class="problem-card-icon">&#128543;</div><div><div class="problem-card-title">Pain and Tooth Loss</div><div class="problem-card-text">Advanced gum disease causes significant discomfort and, in serious cases, premature tooth loss that drastically affects quality of life.</div></div></div>
+        </div>
+      </div>
+      <div class="why-visual-col">
+        <div class="stat-block"><div class="big-num">Daily</div><div class="big-label">Plaque and tartar form in your dog's mouth every single day</div></div>
+        <div class="stat-row">
+          <div class="mini-stat"><div class="num">&#128270;</div><div class="lbl">Dental health is one of the most commonly neglected areas of dog care</div></div>
+          <div class="mini-stat"><div class="num">Daily</div><div class="lbl">Plaque forms in your pet's mouth every single day</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section" id="how-anchor">
+    <p class="section-label">The Solution</p>
+    <h2 class="section-title">Effortless Daily <em>Dental Care</em></h2>
+    <p class="section-body">Plaque Away works systemically. Once absorbed through your pet's digestive system, its active compounds are released through the saliva, where they get to work breaking down plaque and tartar right at the source.</p>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><div class="step-title">Measure the right amount</div><p class="step-text">Use the included scoop to measure the correct serving for your pet's weight. One daily dose is all it takes.</p></div>
+      <div class="step-card"><div class="step-num">2</div><div class="step-title">Sprinkle onto food</div><p class="step-text">Mix or sprinkle the powder onto wet or dry food. It has no strong smell or taste, so even fussy eaters won't notice.</p></div>
+      <div class="step-card"><div class="step-num">3</div><div class="step-title">Let nature work</div><p class="step-text">The active seaweed compound is absorbed and released through your pet's saliva, naturally disrupting plaque formation throughout the day.</p></div>
+    </div>
+  </section>
+
+  <section class="ingredients-section">
+    <div class="ingredients-grid">
+      <div>
+        <p class="section-label">What's Inside</p>
+        <h2 class="section-title">One Powerful <em>Natural</em> Ingredient</h2>
+        <p class="section-body">We believe in transparency. Plaque Away contains exactly one active ingredient: sustainably harvested North Atlantic seaweed. Nothing else.</p>
+        <div class="ingredients-list">
+          <div class="ingr-item"><div class="ingr-dot"></div><div><div class="ingr-name">Ascophyllum nodosum</div><div class="ingr-desc">Wild-harvested North Atlantic kelp, the active ingredient in Plaque Away Dental Powder</div></div></div>
+          <div class="ingr-item"><div class="ingr-dot" style="background:var(--mint)"></div><div><div class="ingr-name">Natural Iodine</div><div class="ingr-desc">Naturally present in the seaweed, supporting thyroid and metabolic health</div></div></div>
+          <div class="ingr-item"><div class="ingr-dot" style="background:rgba(255,255,255,.4)"></div><div><div class="ingr-name">Vitamins and Minerals</div><div class="ingr-desc">Essential trace nutrients naturally contained in the seaweed, with no synthetic additions</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="clean-title">Absolutely <em>Nothing</em> Unnecessary</div>
+        <div class="clean-grid">
+          <div class="clean-badge"><div class="clean-badge-icon">&#128683;</div><div><div class="clean-badge-text">No Pigments</div><div class="clean-badge-sub">Pure natural colour only</div></div></div>
+          <div class="clean-badge"><div class="clean-badge-icon">&#129514;</div><div><div class="clean-badge-text">No Additives</div><div class="clean-badge-sub">Zero synthetic additions</div></div></div>
+          <div class="clean-badge"><div class="clean-badge-icon">&#127806;</div><div><div class="clean-badge-text">Gluten Free</div><div class="clean-badge-sub">Contains no gluten</div></div></div>
+          <div class="clean-badge"><div class="clean-badge-icon">&#127852;</div><div><div class="clean-badge-text">No Sugar</div><div class="clean-badge-sub">Contains no sugar</div></div></div>
+          <div class="clean-badge"><div class="clean-badge-icon">&#128737;</div><div><div class="clean-badge-text">No Artificial Preservatives</div><div class="clean-badge-sub">Naturally shelf-stable</div></div></div>
+          <div class="clean-badge"><div class="clean-badge-icon">&#128062;</div><div><div class="clean-badge-text">Pet Safe</div><div class="clean-badge-sub">No hidden ingredients</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dosage-section">
+    <div class="dosage-inner">
+      <p class="section-label" style="text-align:center">Feeding Guide</p>
+      <h2 class="section-title">Right Dose, Every Time</h2>
+      <div class="dosage-cards">
+        <div class="dosage-card"><div class="dosage-icon">&#128021;</div><div class="dosage-size">Small</div><div class="dosage-weight">Dogs<br>up to 25 lbs</div><div class="dosage-amount">1 Scoop per Day</div><div class="dosage-supply">Approx. 6 months supply</div></div>
+        <div class="dosage-card featured"><div class="dosage-icon">&#128021;</div><div class="dosage-size">Medium</div><div class="dosage-weight">Dogs<br>25 to 50 lbs</div><div class="dosage-amount">2 Scoops per Day</div><div class="dosage-supply">Approx. 3 months supply</div></div>
+        <div class="dosage-card"><div class="dosage-icon">&#129454;</div><div class="dosage-size">Large and Giant</div><div class="dosage-weight">Dogs<br>50 lbs and over</div><div class="dosage-amount">3 Scoops per Day</div><div class="dosage-supply">Approx. 2 months supply</div></div>
+      </div>
+      <p class="dosage-note">Scoop included in every box. Results may vary. If no improvement after 8 weeks, you may increase the dose and return to the standard amount once results are achieved. Not recommended for animals with hyperthyroidism.</p>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <div style="text-align:center">
+      <p class="section-label">Why Plaque Away</p>
+      <h2 class="section-title">Everything Your Pet's <em>Smile</em> Needs</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">&#127754;</div><div class="benefit-title">Sustainably Sourced</div><p class="benefit-text">Our seaweed is hand-harvested from the pristine North Atlantic coast using responsible practices that protect the marine ecosystem.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128167;</div><div class="benefit-title">Works in the Saliva</div><p class="benefit-text">Unlike toothbrushes or dental treats, Plaque Away's systemic action reaches every surface in your pet's mouth, including areas impossible to brush.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128336;</div><div class="benefit-title">Takes Just Seconds</div><p class="benefit-text">No wrestling with toothbrushes. No stressful vet visits. Just a quick sprinkle on food. Done. A simple daily habit that takes seconds.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#128230;</div><div class="benefit-title">Long-Lasting Supply</div><p class="benefit-text">Each jar provides up to 6 months of coverage for smaller pets, making each jar an economical choice for daily dental support.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">&#127807;</div><div class="benefit-title">Genuinely Natural</div><p class="benefit-text">No synthetic chemistry. No complex ingredient lists. Just one plant, Ascophyllum nodosum, doing exactly what it does naturally.</p></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <p class="section-label">Get Started Today</p>
+    <h2 class="section-title">Give Your Pet the <em>Smile</em> They Deserve</h2>
+    <p class="section-body">Make Plaque Away Dental Powder part of your dog's daily routine. Simple, natural dental support, one scoop at a time.</p>
+    <div class="cta-actions">
+      <a class="btn-primary" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Shop Plaque Away Dental Powder</a>
+      <button class="btn-outline" onclick="showPage('faq')">Read the FAQ</button>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <p class="section-label">About Us</p>
+    <h1>One Person.<br>One <em>Mission.</em></h1>
+    <p>Advanced Canine Dental Care, LLC is a founder-led company built on a simple belief: caring for your pet's teeth should not be complicated.</p>
+  </div>
+
+  <section style="background:var(--cream)">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">The Founder</p>
+        <h2 class="section-title">Meet <em>Jon Sowa</em></h2>
+        <p class="section-body">Jon Sowa is the founder and CEO of Advanced Canine Dental Care, LLC and the creator of Plaque Away Dental Powder. As a dog owner who experienced firsthand how easy it is for dental health to slip through the cracks, Jon set out to build a product that removed every excuse not to act.</p>
+        <p class="section-body" style="margin-top:1rem">After researching the science behind pet oral health, Jon discovered Ascophyllum nodosum, a sustainably harvested North Atlantic seaweed that is the active ingredient in Plaque Away Dental Powder. The ingredient was natural, the research was solid, and the application was beautifully simple: sprinkle it on food once a day.</p>
+        <p class="section-body" style="margin-top:1rem">Plaque Away Dental Powder is the result of that work. Built from the ground up by one person who genuinely cares about pets and the people who love them.</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a class="btn-primary" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Shop the Product</a>
+          <button class="btn-outline-dark" onclick="showPage('contact')">Get in Touch</button>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div style="text-align:center;margin-bottom:1.75rem">
+          <div style="width:96px;height:96px;border-radius:50%;background:rgba(240,192,64,.15);border:2px solid rgba(240,192,64,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--gold-light)">JS</div>
+          <div style="font-size:1.1rem;font-weight:500;color:var(--white)">Jon Sowa</div>
+          <div style="font-size:.85rem;color:rgba(255,255,255,.5);margin-top:.2rem">Founder and CEO, Advanced Canine Dental Care, LLC</div>
+        </div>
+        <div class="about-value"><div class="about-value-icon">&#127807;</div><div><div class="about-value-title">Ingredient Integrity</div><div class="about-value-text">Plaque Away Dental Powder will never contain fillers, artificial preservatives, or unnecessary additives. One ingredient means one ingredient, full stop.</div></div></div>
+        <div class="about-value"><div class="about-value-icon">&#127759;</div><div><div class="about-value-title">Sustainable Sourcing</div><div class="about-value-text">The seaweed used in every jar is harvested responsibly from the North Atlantic coast using practices that protect marine ecosystems.</div></div></div>
+        <div class="about-value"><div class="about-value-icon">&#128300;</div><div><div class="about-value-title">Ingredient Transparency</div><div class="about-value-text">Ascophyllum nodosum is a well-studied seaweed. Jon chose it specifically because the ingredient itself has an established body of research behind it.</div></div></div>
+        <div class="about-value"><div class="about-value-icon">&#128062;</div><div><div class="about-value-title">Pet First, Always</div><div class="about-value-text">Every decision is filtered through one question: is this genuinely good for pets? If the answer is not a clear yes, it doesn't happen.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission-section">
+    <p class="section-label">The Mission</p>
+    <h2 class="section-title" style="color:var(--white);text-align:center;margin:0 auto 2rem">What This Company Is Built For</h2>
+    <p class="mission-quote">"No pet should lose teeth to a preventable condition, and no owner should be blindsided by a dental bill they could have avoided with something as simple as a daily sprinkle."</p>
+    <div style="margin-top:2.5rem;text-align:center">
+      <div style="font-size:.9rem;color:rgba(255,255,255,.4);margin-bottom:.3rem">Jon Sowa</div>
+      <div style="font-size:.82rem;color:rgba(255,255,255,.3)">Founder and CEO, Advanced Canine Dental Care, LLC</div>
+    </div>
+  </section>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div class="page-header">
+    <p class="section-label">Our Products</p>
+    <h1>Simple Dental Care,<br><em>Delivered</em></h1>
+    <p>Choose the right size for your pet and start seeing fresher breath and healthier teeth within weeks.</p>
+  </div>
+  <section style="background:var(--cream)">
+    <p class="section-label" style="text-align:center">Choose Your Size</p>
+    <h2 class="section-title" style="text-align:center;margin:0 auto 3rem">Find the Right <em>Fit</em> for Your Pet</h2>
+    <div class="shop-grid">
+      <div class="product-card">
+        <div class="product-img"><div class="product-bottle-sm"><div class="product-bottle-sm-label"><div class="product-bottle-sm-name">Plaque Away</div><div class="product-bottle-sm-sub">Dental Powder</div></div></div><div class="product-badge-tag">Small Size</div></div>
+        <div class="product-info">
+          <div class="product-info-name">Dental Powder</div>
+          <div class="product-info-size">60g jar - small dogs up to 25 lbs</div>
+          <p class="product-info-desc">The perfect starter size. Each jar provides roughly 6 months of daily coverage for smaller breeds. Measuring scoop included.</p>
+          <div class="product-features"><span class="product-feature-tag">1 scoop per day</span><span class="product-feature-tag">6 months supply</span><span class="product-feature-tag">Scoop included</span></div>
+          <div class="product-price-row"><div><div class="product-price">$24.99</div><div class="product-price-note">Free shipping over $40</div></div><a class="add-to-cart" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Buy Now</a></div>
+        </div>
+      </div>
+      <div class="product-card featured-product">
+        <div class="product-img"><div class="product-bottle-sm" style="width:110px;height:148px"><div class="product-bottle-sm-label" style="margin-top:32px"><div class="product-bottle-sm-name">Plaque Away</div><div class="product-bottle-sm-sub">Dental Powder</div></div></div><div class="product-badge-tag">Best Value</div></div>
+        <div class="product-info">
+          <div class="product-info-name">Dental Powder</div>
+          <div class="product-info-size">180g jar - medium to large dogs</div>
+          <p class="product-info-desc">Our most popular size. Ideal for households with medium or large dogs, or multiple pets. Great value with no compromise on quality.</p>
+          <div class="product-features"><span class="product-feature-tag">2 to 3 scoops per day</span><span class="product-feature-tag">2 to 3 months supply</span><span class="product-feature-tag">Scoop included</span></div>
+          <div class="product-price-row"><div><div class="product-price">$54.99</div><div class="product-price-note">Free shipping included</div></div><a class="add-to-cart" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Buy Now</a></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#1a2e4a;flex-direction:column;gap:.5rem"><div style="font-size:2.5rem">&#128230;</div><div style="font-weight:500;color:#fff;font-size:.9rem">Subscription Bundle</div><div style="font-size:.78rem;color:rgba(255,255,255,.6)">Never run out</div><div class="product-badge-tag" style="background:var(--mint)">Subscribe and Save</div></div>
+        <div class="product-info">
+          <div class="product-info-name">Monthly Subscription</div>
+          <div class="product-info-size">Auto-delivery, cancel any time</div>
+          <p class="product-info-desc">Choose your jar size and we will deliver it automatically every month or every 3 months. Save 15% on every order and never run out.</p>
+          <div class="product-features"><span class="product-feature-tag">15% savings</span><span class="product-feature-tag">Cancel any time</span><span class="product-feature-tag">Free shipping</span></div>
+          <div class="product-price-row"><div><div class="product-price">From $20</div><div class="product-price-note">per delivery</div></div><a class="add-to-cart" href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Get Started</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--cream-dark)">
+    <div style="text-align:center"><p class="section-label">Our Guarantee</p><h2 class="section-title" style="text-align:center;margin:0 auto 0">Shop with <em>Confidence</em></h2></div>
+    <div class="promise-grid">
+      <div class="promise-card"><div class="promise-icon">&#128666;</div><div class="promise-title">Free Shipping</div><p class="promise-text">Free standard shipping on all US orders over $40.</p></div>
+      <div class="promise-card"><div class="promise-icon">&#128260;</div><div class="promise-title">30-Day Returns</div><p class="promise-text">Not satisfied? Return within 30 days for a full refund, no questions asked.</p></div>
+      <div class="promise-card"><div class="promise-icon">&#128274;</div><div class="promise-title">Secure Checkout</div><p class="promise-text">All payments are encrypted and processed securely. Your data is never sold.</p></div>
+      <div class="promise-card"><div class="promise-icon">&#128241;</div><div class="promise-title">Real Support</div><p class="promise-text">Our team responds to every message within one business day.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+  <div class="page-header">
+    <p class="section-label">Got Questions</p>
+    <h1>Everything You Need<br>to <em>Know</em></h1>
+    <p>We have answered the questions we hear most often. If yours is not here, please reach out via our contact page.</p>
+  </div>
+  <section style="background:var(--cream)">
+    <div class="faq-wrap">
+      <div class="faq-group">
+        <div class="faq-group-title">About the Product</div>
+        <div class="faq-item"><div class="faq-q">What exactly is Plaque Away?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Plaque Away Dental Powder is a natural dental supplement for dogs. The single active ingredient is Ascophyllum nodosum, a type of brown seaweed harvested from the North Atlantic. It works by being absorbed through your pet's digestive system and released through their saliva, where it helps break down plaque and tartar on the teeth and gums.</div></div>
+        <div class="faq-item"><div class="faq-q">Is it really just one ingredient?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Yes. The only active ingredient is Ascophyllum nodosum. There are no pigments, artificial preservatives, gluten, sugar, or synthetic additives of any kind. The powder is the seaweed, nothing more.</div></div>
+        <div class="faq-item"><div class="faq-q">How does it work?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">After your pet eats the powder with their food, the active compounds are absorbed into the bloodstream and eventually secreted through the saliva glands. The beneficial compounds are present throughout the mouth all day, coating the teeth and gum line and disrupting the bacteria that cause plaque. It is a systemic approach rather than a topical one, which is why it reaches even hard-to-access areas.</div></div>
+        <div class="faq-item"><div class="faq-q">Does it taste or smell like anything?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">The powder has a very mild, natural seaweed scent that most pets do not notice when it is mixed into their food. We do not add any flavouring agents. The majority of pet owners report no issues with acceptance, even with picky eaters.</div></div>
+      </div>
+      <div class="faq-group">
+        <div class="faq-group-title">Using Plaque Away</div>
+        <div class="faq-item"><div class="faq-q">How do I use it?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Sprinkle the correct number of scoops onto your pet's food once daily. You can mix it in or sprinkle it on top. It works with both wet and dry food. A measuring scoop is included in every jar. Small dogs up to 25 lbs use 1 scoop. Medium dogs from 25 to 50 lbs use 2 scoops. Large and giant breeds over 50 lbs use 3 scoops.</div></div>
+        <div class="faq-item"><div class="faq-q">When will I start seeing results?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Individual results vary depending on your dog's existing level of buildup, diet, and overall health. Some owners notice changes in breath over time with consistent daily use. If you do not notice any change after several weeks, you may try increasing the dose slightly before returning to the standard amount. Consistency is key.</div></div>
+        <div class="faq-item"><div class="faq-q">Can I use it on a puppy?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Yes. Plaque Away Dental Powder is safe from an early age and may help support good oral hygiene habits from an early age. Starting young means you are far less likely to face serious dental issues later in your dog's life. We recommend checking with your vet if you have any specific concerns about very young puppies.</div></div>
+        <div class="faq-item"><div class="faq-q">Can I use it alongside other dental products?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Absolutely. Plaque Away works well as part of a broader dental care routine. If your pet tolerates tooth brushing, Plaque Away will complement it nicely. It also pairs well with dental chews and water additives without any interference.</div></div>
+      </div>
+      <div class="faq-group">
+        <div class="faq-group-title">Safety and Health</div>
+        <div class="faq-item"><div class="faq-q">Is it safe for all dogs?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Plaque Away is safe for the vast majority of dogs. The one exception is animals currently undergoing treatment for hyperthyroidism, as the natural iodine content of the seaweed may interfere with that treatment. If your pet has any ongoing health conditions or is on medication, check with your vet before starting any new supplement.</div></div>
+        <div class="faq-item"><div class="faq-q">What if my pet accidentally eats more than the recommended amount?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">The product is very low risk even if your pet consumes a larger amount on one occasion. It is intended for animal use only and should be stored out of reach of children. In the unlikely event of a significant accidental ingestion, contact your vet or a health professional as a precaution.</div></div>
+        <div class="faq-item"><div class="faq-q">Does it replace professional dental cleaning?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Plaque Away Dental Powder is a preventive supplement. It is intended to support daily oral hygiene. Some owners find it helps reduce how quickly buildup occurs, though it is not a substitute for professional veterinary dental care. If your pet already has a severe tartar buildup, you may need a professional clean first to remove the hardened deposits. After that, Plaque Away can help you maintain the results much longer.</div></div>
+      </div>
+      <div class="faq-group">
+        <div class="faq-group-title">Ordering and Delivery</div>
+        <div class="faq-item"><div class="faq-q">How long does delivery take?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Standard delivery typically takes 3 to 5 business days within the US. Expedited options are available at checkout. All orders over $40 qualify for free standard shipping.</div></div>
+        <div class="faq-item"><div class="faq-q">What is your return policy?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">We offer a 30-day satisfaction guarantee. If you are not happy with your purchase for any reason, contact us within 30 days of delivery and we will issue a full refund. You do not need to return the product.</div></div>
+        <div class="faq-item"><div class="faq-q">Do you offer a subscription?<span class="faq-chevron">&#8964;</span></div><div class="faq-a">Yes. You can subscribe for monthly or quarterly deliveries and save 15% on every order. There is no commitment and you can cancel or change your plan at any time with no fees. Visit the Shop page to set up a subscription, or contact us directly and we will get you sorted.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <p class="section-label">Get in Touch</p>
+    <h1>We Are Here to <em>Help</em></h1>
+    <p>Whether you have a question about your pet's dental health, your order, or anything else, we would love to hear from you.</p>
+  </div>
+  <section style="background:var(--cream)">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label">Contact Details</p>
+        <h2 class="section-title">Reach Us <em>Directly</em></h2>
+        <p class="section-body">Our small team typically responds to every message within one business day. We are real people who genuinely care about your pet's wellbeing.</p>
+        <div class="contact-info" style="margin-top:2rem">
+          <div class="contact-card"><div class="contact-icon">&#128140;</div><div><div class="contact-card-title">Email</div><div class="contact-card-detail">hello@plaqueaway.com</div><div class="contact-card-detail" style="margin-top:.2rem;font-size:.78rem">Replies within 1 business day</div></div></div>
+          <div class="contact-card"><div class="contact-icon">&#128222;</div><div><div class="contact-card-title">Phone</div><div class="contact-card-detail">1-800-PLQAWAY</div><div class="contact-card-detail" style="margin-top:.2rem;font-size:.78rem">Mon to Fri, 9am to 5pm ET</div></div></div>
+          <div class="contact-card"><div class="contact-icon">&#128205;</div><div><div class="contact-card-title">Mailing Address</div><div class="contact-card-detail">Advanced Canine Dental Care, LLC, Cumberland, Rhode Island</div></div></div>
+          <div class="contact-card"><div class="contact-icon">&#128241;</div><div><div class="contact-card-title">Social Media</div><div class="contact-card-detail">@PlaqueAway on Instagram and Facebook</div><div class="contact-card-detail" style="margin-top:.2rem;font-size:.78rem">DMs monitored daily</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send Us a <em style="font-style:italic;color:var(--mint)">Message</em></h3>
+        <div id="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label for="cf-name">Your Name</label><input type="text" id="cf-name" placeholder="Jane Smith"></div>
+            <div class="form-group"><label for="cf-email">Email Address</label><input type="email" id="cf-email" placeholder="jane@email.com"></div>
+          </div>
+          <div class="form-group"><label for="cf-subject">Subject</label><select id="cf-subject"><option value="">Select a topic...</option><option>Product Question</option><option>My Pet's Dental Health</option><option>Order or Shipping</option><option>Returns and Refunds</option><option>Subscription</option><option>Something Else</option></select></div>
+          <div class="form-group"><label for="cf-pet">Tell Us About Your Pet (optional)</label><input type="text" id="cf-pet" placeholder="e.g. 3-year-old Labrador, 30 lbs"></div>
+          <div class="form-group"><label for="cf-message">Your Message</label><textarea id="cf-message" placeholder="How can we help you today?"></textarea></div>
+          <button class="form-submit" onclick="submitContactForm()">Send Message</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div style="font-size:3rem;margin-bottom:1rem;color:var(--mint)">&#10003;</div>
+          <div style="font-size:1.1rem;font-weight:500;color:var(--navy);margin-bottom:.5rem">Message Sent!</div>
+          <div style="color:var(--text-mid);font-size:.9rem;font-weight:300">Thank you for reaching out. We will get back to you within one business day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Plaque<span>Away</span></div>
+      <p class="footer-tagline">Plaque Away Dental Powder by Advanced Canine Dental Care, LLC. One ingredient. One scoop. One happy pet.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('shop')">Shop</a></li>
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">60g Jar (Small)</a></li>
+        <li><a href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">180g Jar (Large)</a></li>
+        <li><a href="https://plaqueawaydentalpowder.com" target="_blank" rel="noopener">Subscription</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('faq')">FAQ</a></li>
+        <li><a onclick="showPage('contact')">Contact Us</a></li>
+        <li><a onclick="showPage('contact')">Returns</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&#169; 2026 Advanced Canine Dental Care, LLC. All rights reserved.</div>
+    <div class="footer-legal">Not recommended for animals undergoing treatment for hyperthyroidism. If your pet's condition does not improve after use, stop the product and consult your veterinarian.</div>
+  </div>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const t = document.getElementById('page-' + id);
+    if (t) t.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('data-page') === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMobileMenu();
+    attachObserver();
+  }
+
+  function toggleMobileMenu() {
+    const nl = document.querySelector('.nav-links');
+    const open = nl.style.display === 'flex';
+    if (open) { closeMobileMenu(); return; }
+    nl.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:64px;right:5%;background:#1e3a5f;padding:1rem 1.5rem;border-radius:12px;gap:1rem;z-index:99';
+  }
+
+  function closeMobileMenu() {
+    const nl = document.querySelector('.nav-links');
+    nl.style.cssText = '';
+  }
+
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  function submitContactForm() {
+    const name = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const msg = document.getElementById('cf-message').value.trim();
+    if (!name || !email || !msg) { alert('Please fill in your name, email, and message.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  function attachObserver() {
+    document.querySelectorAll('.step-card, .benefit-card, .dosage-card, .problem-card, .clean-badge, .product-card, .promise-card, .team-card, .faq-item, .about-value').forEach(el => {
+      if (el.dataset.observed) return;
+      el.dataset.observed = '1';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      observer.observe(el);
+    });
+  }
+  attachObserver();
+</script>
+</body>
+</html>
